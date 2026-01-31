@@ -1112,6 +1112,9 @@ public:
 			// Set SNI hostname if we have one (for connections made with hostname)
 			if (!self->sni_hostname.empty()) {
 				int result = SSL_set_tlsext_host_name(self->ssl_sock.native_handle(), self->sni_hostname.c_str());
+				SSL_set1_host(self->ssl_sock.native_handle(), self->sni_hostname.c_str());
+				SSL_set_hostflags(self->ssl_sock.native_handle(), X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS);
+
 				TraceEvent("SSLSetSNIResult")
 				    .detail("Hostname", self->sni_hostname)
 				    .detail("Result", result)

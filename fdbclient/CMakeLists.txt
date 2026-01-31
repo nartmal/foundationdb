@@ -203,3 +203,7 @@ if (NOT WIN32 AND NOT OPEN_FOR_IDE)
   add_test(NAME s3client_test COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/s3client_test.sh ${CMAKE_BINARY_DIR})
   add_test(NAME bulkload_test COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/bulkload_test.sh ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
 endif()
+
+# SSLTest - Educational test program for SSL hostname verification
+add_flow_target(EXECUTABLE NAME ssltest SRCS SSLTest.actor.cpp)
+target_link_libraries(ssltest PRIVATE fdbclient)
